@@ -160,16 +160,23 @@ jobs:
                   
       - name: Load the image
         run: |
-          docker load -i zibo_app.tar          
+          docker load -i zibo_app.tar
+                    
       - name: Docker login
         uses: docker/login-action@465a07811f14bebb1938fbed4728c6a1ff8901fc #v2
         with:
           username: ${{ secrets.DOCKERHUB_USERNAME }} #uporabnisko ime
-          password: ${{ secrets.DOCKERHUB_TOKEN }}  #geslo        
+          password: ${{ secrets.DOCKERHUB_TOKEN }}  #geslo
+
       - name: Tag Image
         run: |
-          docker tag ${{ env.IMAGE_TAG }} ${{ env.LATEST_TAG }}
+          SOURCE_TAG="ghcr.io/${GITHUB_REPOSITORY,,}:${GITHUB_SHA}"
+          DOCKERHUB_IMAGE="${DOCKERHUB_USERNAME}/zibo_app"
+          docker tag "$SOURCE_TAG" "${DOCKERHUB_IMAGE}:${GITHUB_SHA}"
+          docker tag "$SOURCE_TAG" "${DOCKERHUB_IMAGE}:latest"
+          echo "DOCKERHUB_IMAGE=${DOCKERHUB_IMAGE}" >> "$GITHUB_ENV"
+
       - name: Push Image
         run: |
-          docker push ${{ env.IMAGE_TAG }}
-          docker push ${{ env.LATEST_TAG }}          
+          docker push "${DOCKERHUB_IMAGE}:${GITHUB_SHA}"
+          docker push "${DOCKERHUB_IMAGE}:latest"        
