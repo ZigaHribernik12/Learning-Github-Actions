@@ -161,7 +161,7 @@ jobs:
       - name: Load the image
         run: |
           docker load -i zibo_app.tar
-                    
+
       - name: Docker login
         uses: docker/login-action@465a07811f14bebb1938fbed4728c6a1ff8901fc #v2
         with:
@@ -169,6 +169,8 @@ jobs:
           password: ${{ secrets.DOCKERHUB_TOKEN }}  #geslo
 
       - name: Tag Image
+        env:
+          DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
         run: |
           SOURCE_TAG="ghcr.io/${GITHUB_REPOSITORY,,}:${GITHUB_SHA}"
           DOCKERHUB_IMAGE="${DOCKERHUB_USERNAME}/zibo_app"
