@@ -11,6 +11,12 @@ on:
 
 jobs:
   ci-pipeline-job:
+    permissions:
+      contents: read
+      actions: read
+      issues: write
+      security-events: write
+      packages: write
     uses: ZigaHribernik12/reusable-workflows/.github/workflows/ci-pipeline.yml@main
     secrets:
       SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
