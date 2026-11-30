@@ -1,5 +1,5 @@
 name: my1Worflow
-#Triggers
+#To get a trigger on every push in this repo in the main branch
 on:
  push:
   branches: 
