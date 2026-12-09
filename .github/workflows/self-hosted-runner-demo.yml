@@ -6,7 +6,7 @@ on:
 jobs:
   demo-1:
     name: Demo Job 1
-    runs-on: arc-runner
+    runs-on: github-actions-scalling-demo
     steps:
       - name: Display system information
         run: |
@@ -18,10 +18,10 @@ jobs:
           lsb_release -a
           df -h
           free -m
-          sleep 30
+          sleep 60
   demo-2:
     name: Demo Job 2
-    runs-on: arc-runner
+    runs-on: github-actions-scalling-demo 
     steps:
       - name: Display system information
         run: |
@@ -31,6 +31,6 @@ jobs:
           lsb_release -a || cat/etc/os-release
           echo "Runner Name: ${{ runner.name }}"
           echo "Runner OS: ${{ runner.os }}"
-          sleep 30
+          sleep 60
         
 
