@@ -19,6 +19,9 @@ jobs:
           df -h
           free -m
           sleep 60
+      - name: kubernetes running
+        run: |
+          echo "Laufam v kubernetesu"
   demo-2:
     name: Demo Job 2
     runs-on: github-actions-scalling-demo 
