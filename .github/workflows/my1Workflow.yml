@@ -1,5 +1,5 @@
 name: my1Worflow
-#To get a trigger on every push in this repo in the main branch
+#To get a trigger on every push in this repo in the main branch.
 on:
  push:
   branches: 
@@ -18,6 +18,10 @@ jobs:
       security-events: write
       packages: write
     uses: ZigaHribernik12/reusable-workflows/.github/workflows/ci-pipeline.yml@main
+    with:
+      run_codeql: true
+      run_sonarqube: false
+      run_build: false
     secrets:
       SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
       DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
